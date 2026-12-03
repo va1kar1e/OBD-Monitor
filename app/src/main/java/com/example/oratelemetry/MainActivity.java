@@ -7,6 +7,7 @@ import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ApplicationInfo;
 import android.net.Uri;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -33,6 +34,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 
 public final class MainActivity extends Activity {
+    private static final String PRIVACY_URL = "https://siwanont.fyi/privacy-policy?app=obdmonitor";
     private static final int PERMISSION = 7;
     private static final int CREATE_JSON = 8;
     private final LinkedHashMap<String, TextView> values = new LinkedHashMap<>();
@@ -58,6 +60,18 @@ public final class MainActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         selectedAddress = getPreferences(0).getString("device", null);
         profile = getPreferences(0).getString("profile", null);
+        boolean preview = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0
+                && getIntent().getBooleanExtra("storePreview", false);
+        if (preview) {
+            profile = "ora";
+            showingDashboard = true;
+            statusMessage = "ตัวอย่างข้อมูล · ยังไม่ได้เชื่อมต่อ OBD";
+            String[] keys = {"soc", "soh", "real_soc", "energy", "voltage", "current", "battery_temp",
+                    "coolant", "cell_max", "cell_min", "speed", "odometer", "tire_fl", "tire_fr", "tire_rl", "tire_rr"};
+            double[] samples = {78.4, 97.8, 78.1, 45.3, 356.2, 0, 31.2,
+                    33.5, 3.682, 3.671, 0, 25000, 35.2, 35.0, 36.0, 35.8};
+            for (int i = 0; i < keys.length; i++) latestReadings.put(keys[i], samples[i]);
+        }
         elm = new ElmClient(new ElmClient.Listener() {
             @Override public void status(String message) { runOnUiThread(() -> updateStatus(message)); }
             @Override public void reading(OraProtocol.Reading reading, double value) {
@@ -71,7 +85,7 @@ public final class MainActivity extends Activity {
             }
         });
         draw();
-        if (!hasPermission()) requestBluetoothPermission();
+        if (!preview && !hasPermission()) requestBluetoothPermission();
     }
 
     private void updateStatus(String message) {
@@ -165,6 +179,10 @@ public final class MainActivity extends Activity {
             TextView setupNote = text("เมื่อเชื่อมต่อสำเร็จ แอปจะเปิดหน้าข้อมูลรถอัตโนมัติ", 14, 0xff587079);
             setupNote.setPadding(dp(4), dp(18), dp(4), dp(4));
             column.addView(setupNote);
+            LinearLayout.LayoutParams privacyParams = new LinearLayout.LayoutParams(-1, dp(48));
+            privacyParams.topMargin = dp(14);
+            column.addView(actionButton("นโยบายความเป็นส่วนตัว", 0xffe5ecee, 0xff31545d,
+                    this::showPrivacyPolicy), privacyParams);
             setContentView(scroll);
             return;
         }
@@ -191,6 +209,10 @@ public final class MainActivity extends Activity {
         }
         section(column, "ข้อมูลและการตรวจสอบ");
         column.addView(actionButton("ส่งออกข้อมูล JSON", 0xff007e83, Color.WHITE, this::exportJson));
+        LinearLayout.LayoutParams privacyParams = new LinearLayout.LayoutParams(-1, dp(48));
+        privacyParams.topMargin = dp(8);
+        column.addView(actionButton("นโยบายความเป็นส่วนตัว", 0xffe5ecee, 0xff31545d,
+                this::showPrivacyPolicy), privacyParams);
         if ("ora".equals(profile)) {
             LinearLayout.LayoutParams historyParams = new LinearLayout.LayoutParams(-1, dp(48));
             historyParams.topMargin = dp(8);
@@ -323,6 +345,12 @@ public final class MainActivity extends Activity {
     private void showLog() {
         UiDialogs.message(this, "คำตอบ OBD ล่าสุด", "ข้อมูลดิบสำหรับตรวจสอบเซ็นเซอร์",
                 log.length() == 0 ? "ยังไม่มีข้อมูล" : log.toString(), true, null, null);
+    }
+
+    private void showPrivacyPolicy() {
+        UiDialogs.message(this, "นโยบายความเป็นส่วนตัว", "OBD Monitor · Siwanont",
+                "แอปอ่านข้อมูลรถผ่าน Bluetooth และเก็บอุปกรณ์ที่เลือกกับประวัติ SoH ในเครื่อง ไม่ส่งข้อมูลให้ผู้พัฒนา ไม่มีโฆษณาหรือระบบวิเคราะห์การใช้งาน ไฟล์ JSON จะบันทึกเฉพาะเมื่อคุณเลือกส่งออกและเลือกตำแหน่งเอง อ่านนโยบายฉบับเต็มได้ที่เว็บไซต์",
+                false, "อ่านฉบับเต็ม", () -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))));
     }
 
     private void exportJson() {

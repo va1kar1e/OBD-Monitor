@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>OBD Monitor app icon</title>
+  <rect width="512" height="512" fill="#102F3A"/>
+  <circle cx="256" cy="256" r="184" fill="#214B56"/>
+  <path d="M139 334 A147 147 0 1 1 373 334" fill="none" stroke="#65E4D5" stroke-width="33" stroke-linecap="round"/>
+  <path d="M185 228 Q190 209 213 209 H299 Q322 209 327 228 L355 294 Q365 303 365 322 V341 Q365 360 346 360 H166 Q147 360 147 341 V322 Q147 303 156 294 Z" fill="#FFFFFF"/>
+  <path d="M213 233 H299 Q309 233 313 247 L327 289 H185 L199 247 Q203 233 213 233 Z" fill="#214B56"/>
+  <circle cx="208" cy="313" r="18" fill="#65E4D5"/>
+  <circle cx="304" cy="313" r="18" fill="#65E4D5"/>
+  <path d="M187 343 H325" fill="none" stroke="#214B56" stroke-width="13" stroke-linecap="round"/>
+</svg>

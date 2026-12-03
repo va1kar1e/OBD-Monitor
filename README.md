@@ -2,6 +2,8 @@
 
 แอป Android สำหรับอ่านข้อมูลรถผ่านอะแดปเตอร์ ELM327 **Bluetooth Classic/SPP** เลือกได้ระหว่างโปรไฟล์ ORA Good Cat กับ OBD มาตรฐาน แอปส่งเฉพาะคำสั่งอ่านข้อมูล (`01` หรือ `22`) ไม่ส่งคำสั่งลบโค้ดหรือเปลี่ยนค่ารถ
 
+Google Play package ID: `com.siwanonts.obdmonitor` · รุ่น `1.0.0` · Android 8.0 ขึ้นไป · target Android 16
+
 ## ฟังก์ชัน
 
 - เลือกโปรไฟล์รถก่อนเชื่อมต่อ: ORA Good Cat หรือ OBD มาตรฐาน
@@ -16,6 +18,7 @@
 - หน้าแอปรองรับขอบแถบสถานะและแถบนำทางของ Android รุ่นใหม่ มีการ์ดสรุป SoC/SoH, กลุ่มค่าระบบไฟฟ้า, การขับขี่ และลมยาง
 - popup ของแอปสำหรับเลือกโปรไฟล์/อะแดปเตอร์ ดูประวัติ และดูข้อมูลดิบ ใช้การ์ดและปุ่มรูปแบบเดียวกับหน้าหลัก
 - แรงดันเซลล์แสดง 3 ตำแหน่งทศนิยม และประวัติ SoH จะรอเลขไมล์ก่อนบันทึก โดยไม่เพิ่มรายการซ้ำเมื่อ SoH ไม่เปลี่ยน
+- มีนโยบายความเป็นส่วนตัวในแอปและบนเว็บไซต์ [siwanont.fyi](https://siwanont.fyi/privacy-policy?app=obdmonitor)
 
 ## Build และติดตั้ง
 
@@ -26,8 +29,10 @@
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+สำหรับ Google Play ใช้ `python3 scripts/build_release.py` เพื่อสร้าง AAB และ APK แบบ release ที่เซ็นด้วย upload key จาก 1Password หรือ environment variables รายละเอียด Store Listing, ภาพประกอบ และข้อมูลที่ต้องกรอกอยู่ใน [store/play-console.md](store/play-console.md) ไฟล์กุญแจและรหัสผ่านไม่อยู่ใน repository
+
 ก่อนเปิดแอป ให้เสียบอะแดปเตอร์ OBD2 และจับคู่ในหน้า Bluetooth ของ Android แอปรองรับ Bluetooth Classic เท่านั้น ถ้าอะแดปเตอร์เป็น BLE หรือ Wi-Fi ต้องเพิ่มตัวเชื่อมต่ออีกแบบ ชื่อแอปบนมือถือคือ **OBD Monitor** โปรไฟล์ OBD มาตรฐานไม่ได้รับประกันค่าแบตเตอรี่ EV เช่น SoC/SoH เพราะต้องใช้ PID และสูตรเฉพาะรุ่น
 
 ## ขอบเขตการตรวจสอบ
 
-Build และตรวจ parser จากตัวอย่าง CAN แล้ว วันที่ 3 ธันวาคม 2026 ทดสอบกับ ORA Good Cat 2023 และอะแดปเตอร์ ELM327 Bluetooth
+Build ผ่านและตรวจ parser จากตัวอย่าง CAN แล้ว release APK ทดสอบเปิดบน Android API 37 emulator
