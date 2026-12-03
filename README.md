@@ -29,7 +29,7 @@ Google Play package ID: `com.siwanonts.obdmonitor` · รุ่น `1.0.0` · An
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-สำหรับ Google Play ใช้ `python3 scripts/build_release.py` เพื่อสร้าง AAB และ APK แบบ release ที่เซ็นด้วย upload key จาก 1Password หรือ environment variables รายละเอียด Store Listing, ภาพประกอบ และข้อมูลที่ต้องกรอกอยู่ใน [store/play-console.md](store/play-console.md) ไฟล์กุญแจและรหัสผ่านไม่อยู่ใน repository
+สำหรับ Google Play ให้สร้าง AAB แบบ release ที่เซ็นด้วย upload key โดยส่งตำแหน่ง keystore, รหัสผ่าน และ alias ผ่าน environment variables ตามที่กำหนดใน `app/build.gradle.kts` ไฟล์กุญแจ รหัสผ่าน และสื่อสำหรับ Store Listing ไม่อยู่ใน repository
 
 ก่อนเปิดแอป ให้เสียบอะแดปเตอร์ OBD2 และจับคู่ในหน้า Bluetooth ของ Android แอปรองรับ Bluetooth Classic เท่านั้น ถ้าอะแดปเตอร์เป็น BLE หรือ Wi-Fi ต้องเพิ่มตัวเชื่อมต่ออีกแบบ ชื่อแอปบนมือถือคือ **OBD Monitor** โปรไฟล์ OBD มาตรฐานไม่ได้รับประกันค่าแบตเตอรี่ EV เช่น SoC/SoH เพราะต้องใช้ PID และสูตรเฉพาะรุ่น
 
