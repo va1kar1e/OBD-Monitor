@@ -2,14 +2,6 @@
 
 แอป Android สำหรับอ่านข้อมูลรถผ่านอะแดปเตอร์ ELM327 **Bluetooth Classic/SPP** เลือกได้ระหว่างโปรไฟล์ ORA Good Cat กับ OBD มาตรฐาน แอปส่งเฉพาะคำสั่งอ่านข้อมูล (`01` หรือ `22`) ไม่ส่งคำสั่งลบโค้ดหรือเปลี่ยนค่ารถ
 
-## ที่มาของโปรโตคอล
-
-- `MeowEV.apk` SHA-256: `fb75b56eb19bcb5d494d61cf072c34e57743f96fe30a60fa0401b9baf9150569`, package `com.mg.zs.meowev`, v0.9.4, minSdk 23, targetSdk 28.
-- APK เดิมประกาศ `android.hardware.type.watch` โดยไม่ระบุ `required=false` ซึ่งอาจทำให้ร้านแอปกรองมือถือออก แอปใหม่นี้ไม่มีข้อกำหนดนาฬิกา
-- แอปเดิมใช้ RFCOMM SPP UUID `00001101-0000-1000-8000-00805F9B34FB`, `ATSP6`, `ATSH78A/78B`, และ DID เช่น `22D062`, `222051`, `22D004` ซึ่งสอดคล้องกับข้อมูล ORA ที่ผู้ใช้ยืนยันว่าอ่านได้จริง
-- [WiCAN ORA Good Cat profile](https://github.com/meatpiHQ/wican-fw/blob/main/vehicle_profiles/gwm/gwm.json) ให้สูตร SoC, ความเร็ว, เลขไมล์ และ TPMS; [ชุมชน WiCAN](https://github.com/meatpiHQ/wican-fw/discussions/69) มีสูตร SoH, อุณหภูมิ, แรงดัน และกระแสเพิ่มเติม
-- โหมด OBD มาตรฐานใช้คำสั่งเลือกโปรโตคอลอัตโนมัติตาม [คู่มือ ELM327 ของผู้ผลิต](https://www.elmelectronics.com/wp-content/uploads/2017/04/ELM327L_DSB.pdf) และ PID ทั่วไปตาม [ตารางคำสั่ง python-OBD](https://github.com/brendan-w/python-OBD/blob/master/docs/Command%20Tables.md)
-
 ## ฟังก์ชัน
 
 - เลือกโปรไฟล์รถก่อนเชื่อมต่อ: ORA Good Cat หรือ OBD มาตรฐาน
@@ -38,4 +30,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## ขอบเขตการตรวจสอบ
 
-Build และตรวจ parser จากตัวอย่าง CAN แล้ว วันที่ 3 ธันวาคม 2026 ทดสอบกับ ORA Good Cat 2023 และอะแดปเตอร์ ELM327 Bluetooth Classic ผ่าน Pixel 9a: ค่าความเร็ว เลขไมล์ SoC และ SoH ตรงกับหน้าจอรถ และแรงดันยางอยู่ในช่วงที่รถแสดง ยังไม่ได้ยืนยันตำแหน่งยางหลังซ้าย/ขวาแยกกัน ค่าที่ไม่ตอบกลับจะแสดง `—`
+Build และตรวจ parser จากตัวอย่าง CAN แล้ว วันที่ 3 ธันวาคม 2026 ทดสอบกับ ORA Good Cat 2023 และอะแดปเตอร์ ELM327 Bluetooth
